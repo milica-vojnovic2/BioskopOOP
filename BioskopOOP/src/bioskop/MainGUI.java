@@ -35,42 +35,44 @@ public class MainGUI extends JFrame {
     }
 
     public MainGUI() {
-        bioskop = new Bioskop("CineStar");
+        bioskop = new Bioskop("CineStar Zrenjanin");
         ucitajInicijalnePodatke();
 
-        setTitle("CineStar - Upravljanje Bioskopom");
+        setTitle("Upravljanje bioskopom");
         setSize(800, 550);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
-        BackgroundJPanel glavniPanel = new BackgroundJPanel();
-        glavniPanel.setLayout(new BorderLayout(10, 10));
        
-        glavniPanel.setBorder(BorderFactory.createEmptyBorder(75, 110, 75, 110));
+        BackgroundJPanel glavniPanel = new BackgroundJPanel();
+        glavniPanel.setLayout(null);
 
-      
+   
         textPane = new JTextPane();
         textPane.setOpaque(false);
         textPane.setEditable(false);
         textPane.putClientProperty(JTextPane.HONOR_DISPLAY_PROPERTIES, Boolean.TRUE);
-        
-       
         textPane.setFont(new Font("Segoe UI", Font.BOLD, 12));
-        textPane.setForeground(new Color(50, 15, 5)); 
+        textPane.setForeground(new Color(50, 15, 5));
 
         JScrollPane scrollPane = new JScrollPane(textPane);
         scrollPane.setOpaque(false);
         scrollPane.getViewport().setOpaque(false);
         scrollPane.setBorder(null);
-        glavniPanel.add(scrollPane, BorderLayout.CENTER);
 
+        scrollPane.setBounds(110, 60, 580, 310);
+        glavniPanel.add(scrollPane);
+
+       
         JPanel dugmadiPanel = new JPanel();
         dugmadiPanel.setLayout(new GridLayout(1, 3, 15, 0));
         dugmadiPanel.setOpaque(false);
+        
+        
+        dugmadiPanel.setBounds(140, 390, 460, 28); 
 
-       
-        Color dugmePozadina = new Color(255, 255, 0);
-        Color dugmeTekst = new Color(20, 20, 20);
+        Color dugmePozadina = new Color(255, 225, 0); 
+        Color dugmeTekst = new Color(30, 30, 30);
 
         JButton btnRepertoar = kreirajDugme("Repertoar", dugmePozadina, dugmeTekst);
         JButton btnRezervisi = kreirajDugme("Rezerviši", dugmePozadina, dugmeTekst);
@@ -80,7 +82,7 @@ public class MainGUI extends JFrame {
         dugmadiPanel.add(btnRezervisi);
         dugmadiPanel.add(btnKarte);
 
-        glavniPanel.add(dugmadiPanel, BorderLayout.SOUTH);
+        glavniPanel.add(dugmadiPanel);
         add(glavniPanel);
 
         btnRepertoar.addActionListener(e -> prikaziRepertoarGUI());
@@ -94,11 +96,10 @@ public class MainGUI extends JFrame {
         JButton btn = new JButton(tekst);
         btn.setBackground(pozadina);
         btn.setForeground(tekstBoja);
-        btn.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        btn.setFont(new Font("Segoe UI", Font.BOLD, 11)); 
         btn.setFocusPainted(false);
         btn.setCursor(new Cursor(Cursor.HAND_CURSOR));
-      
-        btn.setBorder(BorderFactory.createLineBorder(new Color(160, 110, 50), 1));
+        btn.setBorder(BorderFactory.createLineBorder(new Color(180, 150, 0), 1));
         return btn;
     }
 

@@ -28,14 +28,22 @@ public class Bioskop {
     }
 
     public void prikaziRepertoar() {
-        System.out.println("=== REPERTOAR ZA " + nazivBioskopa.toUpperCase() + " ===");
+        System.out.println("REPERTOAR ZA " + nazivBioskopa.toUpperCase() + " ===");
         for (int i = 0; i < projekcije.size(); i++) {
             System.out.println((i + 1) + ". " + projekcije.get(i));
         }
     }
+    
+    public ArrayList<Projekcija> getProjekcije() {
+        return projekcije;
+    }
+    
+    public ArrayList<Karta> getProdateKarte() {
+        return prodateKarte;
+    }
 
     public void prikaziProdateKarte() {
-        System.out.println("\n=== EVIDENCIJA PRODATIH KARATA ===");
+        System.out.println("\n EVIDENCIJA PRODATIH KARATA");
         if (prodateKarte.isEmpty()) {
             System.out.println("Nema prodate karte.");
         } else {
