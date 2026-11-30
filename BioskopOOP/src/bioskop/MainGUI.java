@@ -17,7 +17,7 @@ public class MainGUI extends JFrame {
         private Image pozadinaSlika;
 
         public BackgroundJPanel() {
-            java.net.URL imgURL = getClass().getResource("/bioskop/BioskopPozadinaOOP.png");
+            java.net.URL imgURL = getClass().getResource("/bioskop/BioskopPozadinaOOP2.png");
             if (imgURL != null) {
                 pozadinaSlika = new ImageIcon(imgURL).getImage();
             } else {
